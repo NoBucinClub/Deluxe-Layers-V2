@@ -45,6 +45,7 @@ class OrderController extends Controller
             'recipient_phone' => ['required', 'string', 'max:20'],
             'delivery_address' => ['required_if:order_type,delivery', 'nullable', 'string', 'max:500'],
             'notes' => ['nullable', 'string', 'max:255'],
+            'promo_code' => ['nullable', 'string', 'max:50'],
             'lat' => ['required_if:order_type,delivery', 'nullable', 'numeric', 'between:-90,90'],
             'lng' => ['required_if:order_type,delivery', 'nullable', 'numeric', 'between:-180,180'],
         ]);
@@ -68,7 +69,32 @@ class OrderController extends Controller
             $fee = $quote['fee'] ?? 0;
             $tax = round($subtotal * (float) StoreSetting::get('tax_percent', 0) / 100);
 
+            $promo = null;
+            $discount = 0;
+            if (! empty($data['promo_code'])) {
+                $promo = \App\Models\Promotion::where('code', strtoupper(trim($data['promo_code'])))->lockForUpdate()->first();
+                $used = $promo ? $promo->usages()->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled')) : null;
+                $ok = $promo && $promo->is_active
+                    && (! $promo->starts_at || $promo->starts_at->isPast())
+                    && (! $promo->ends_at || $promo->ends_at->isFuture())
+                    && $subtotal >= $promo->min_order_amount
+                    && ($promo->usage_limit === null || (clone $used)->count() < $promo->usage_limit)
+                    && ($promo->usage_limit_per_user === null || (clone $used)->where('user_id', $user->id)->count() < $promo->usage_limit_per_user);
+                if (! $ok) {
+                    throw ValidationException::withMessages(['promo_code' => 'Kode promo tidak berlaku untuk pesanan ini.']);
+                }
+                $discount = $promo->discount_type === 'percentage' ? $subtotal * $promo->discount_value / 100 : (float) $promo->discount_value;
+                if ($promo->max_discount_amount !== null) {
+                    $discount = min($discount, (float) $promo->max_discount_amount);
+                }
+                $discount = round(min($discount, $subtotal));
+            }
+            // Pajak dihitung dari harga setelah diskon.
+            $tax = round(($subtotal - $discount) * (float) StoreSetting::get('tax_percent', 0) / 100);
+
             $order = $user->orders()->create([
+                'promotion_id' => $promo?->id,
+                'discount_amount' => $discount,
                 'order_number' => 'DL-'.now()->format('ymd').'-'.Str::upper(Str::random(6)),
                 'order_type' => $data['order_type'],
                 'status' => 'pending',
@@ -79,7 +105,7 @@ class OrderController extends Controller
                 'subtotal' => $subtotal,
                 'delivery_fee' => $fee,
                 'tax_amount' => $tax,
-                'total_amount' => $subtotal + $fee + $tax,
+                'total_amount' => $subtotal - $discount + $fee + $tax,
             ]);
 
             foreach ($summary['lines'] as $line) {
@@ -101,6 +127,9 @@ class OrderController extends Controller
                 }
             }
 
+            if ($promo) {
+                $order->promotionUsages()->forceCreate(['order_id' => $order->id, 'promotion_id' => $promo->id, 'user_id' => $user->id, 'discount_amount' => $discount]);
+            }
             $order->payments()->create(['method' => $data['method'], 'amount' => $order->total_amount]);
             $cart->update(['status' => 'checked_out']);
 

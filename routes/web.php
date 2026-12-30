@@ -48,4 +48,23 @@ Route::middleware('auth')->controller(\App\Http\Controllers\OrderController::cla
     Route::patch('/admin/orders/{order}', 'adminUpdate')->name('admin.orders.update');
 });
 
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('report', function () {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        $paid = \App\Models\Payment::where('status', 'paid')->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled'));
+        $today = now('Asia/Jakarta')->startOfDay()->utc();
+
+        return view('admin.report', [
+            'today' => (clone $paid)->where('paid_at', '>=', $today)->sum('amount'),
+            'total' => (clone $paid)->sum('amount'),
+            'orders' => \App\Models\Order::count(),
+            'waiting' => \App\Models\Order::where('status', 'pending')->count(),
+            'top' => \App\Models\OrderItem::selectRaw('product_name, SUM(quantity) as qty')
+                ->whereHas('order', fn ($q) => $q->where('status', '!=', 'cancelled'))
+                ->groupBy('product_name')->orderByDesc('qty')->limit(5)->get(),
+        ]);
+    })->name('report');
+    Route::resource('products', \App\Http\Controllers\AdminProductController::class)->except('show')->parameters(['products' => 'product:id']);
+});
+
 require __DIR__.'/auth.php';

@@ -28,7 +28,7 @@
                     <div class="dl-grid">
                         @foreach ($featured as $product)
                             <a href="{{ route('menu.show', $product->slug) }}" class="dl-card">
-                                <div class="dl-thumb">{{ $icons[$product->category->slug ?? ''] ?? '🍽️' }}</div>
+                                <div class="dl-thumb">@if ($product->image)<img src="{{ asset($product->image) }}" alt="" style="width:100%;height:100%;object-fit:cover">@else{{ $icons[$product->category->slug ?? ''] ?? '🍽️' }}@endif</div>
                                 <div class="dl-card-body">
                                     <h3>{{ $product->name }}</h3>
                                     <p>{{ \Illuminate\Support\Str::limit($product->description, 70) }}</p>

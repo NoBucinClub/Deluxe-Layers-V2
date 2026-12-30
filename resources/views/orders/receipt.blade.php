@@ -8,7 +8,7 @@
 @foreach ($order->items as $item)
 <p>{{ $item->quantity }}x {{ $item->product_name }} — {{ $rp($item->subtotal) }}<br><small>{{ $item->customizations->pluck('option_name')->join(', ') }}</small></p>
 @endforeach
-<hr><p>Subtotal: {{ $rp($order->subtotal) }}<br>Ongkir: {{ $rp($order->delivery_fee) }}<br>Pajak: {{ $rp($order->tax_amount) }}<br><b>TOTAL: {{ $rp($order->total_amount) }}</b></p><hr>
+<hr><p>Subtotal: {{ $rp($order->subtotal) }}<br>Diskon: -{{ $rp($order->discount_amount) }}<br>Ongkir: {{ $rp($order->delivery_fee) }}<br>Pajak: {{ $rp($order->tax_amount) }}<br><b>TOTAL: {{ $rp($order->total_amount) }}</b></p><hr>
 <p>Metode: {{ strtoupper(str_replace('_', ' ', $pay?->method)) }}<br><b>{{ $pay?->status === 'paid' ? 'LUNAS' : 'BELUM LUNAS' }}</b></p>
 <button onclick="window.print()">Cetak / Simpan PDF</button>
 </body></html>

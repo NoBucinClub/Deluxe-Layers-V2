@@ -8,7 +8,7 @@
 
         <div class="dl-detail">
             <div class="dl-detail-info">
-                <div class="dl-detail-thumb">{{ $icons[$product->category->slug ?? ''] ?? '🍽️' }}</div>
+                <div class="dl-detail-thumb">@if ($product->image)<img src="{{ asset($product->image) }}" alt="{{ $product->name }}" style="width:100%;height:100%;object-fit:cover">@else{{ $icons[$product->category->slug ?? ''] ?? '🍽️' }}@endif</div>
                 <span class="dl-badge">{{ $product->category->name }}</span>
                 <h1 class="dl-detail-title dl-gold-text">{{ $product->name }}</h1>
                 <p class="dl-muted">{{ $product->description }}</p>

@@ -14,6 +14,7 @@
 <p>Klik peta untuk menandai lokasi antar (maks. 8 km).</p>
 <div id="map" style="height:300px"></div>
 <p id="ongkir">Ongkir: tandai lokasi dulu.</p>
+<label class="block">Kode promo (opsional)<input name="promo_code" value="{{ old('promo_code') }}" class="block w-full text-black"></label>
 <label class="block">Catatan<input name="notes" value="{{ old('notes') }}" class="block w-full text-black"></label>
 <label class="block">Pembayaran
 <select name="method" class="block w-full text-black"><option value="cash">Tunai / COD</option><option value="bank_transfer" @selected(old('method')=='bank_transfer')>Transfer bank</option><option value="qris" @selected(old('method')=='qris')>QRIS</option></select></label>

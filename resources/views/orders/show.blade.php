@@ -39,7 +39,7 @@ if ($pay?->method === 'cash') $steps['Pembayaran tunai lunas'] = $paid;
 <small>{{ $item->customizations->pluck('option_name')->join(', ') }} {{ $item->notes }}</small></p>
 @endforeach
 <hr class="my-3">
-<p>Subtotal {{ $rp($order->subtotal) }}<br>Ongkir {{ $rp($order->delivery_fee) }}<br>Pajak {{ $rp($order->tax_amount) }}<br><strong>Total {{ $rp($order->total_amount) }}</strong></p>
+<p>Subtotal {{ $rp($order->subtotal) }}<br>Diskon -{{ $rp($order->discount_amount) }}<br>Ongkir {{ $rp($order->delivery_fee) }}<br>Pajak {{ $rp($order->tax_amount) }}<br><strong>Total {{ $rp($order->total_amount) }}</strong></p>
 </div>
 @if (in_array($pay?->method, ['bank_transfer','qris']))
 <div class="dl-card" style="padding:1.5rem">

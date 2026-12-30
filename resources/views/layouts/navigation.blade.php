@@ -17,6 +17,8 @@
                     </x-nav-link>
 <x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">Pesanan Saya</x-nav-link>
 @if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.orders')">Kelola Pesanan</x-nav-link>@endif
+@if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">Kelola Produk</x-nav-link>@endif
+@if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.report')" :active="request()->routeIs('admin.report')">Laporan</x-nav-link>@endif
                 </div>
             </div>
 
@@ -72,6 +74,13 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+<x-responsive-nav-link :href="route('cart.index')">Keranjang</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('orders.index')">Pesanan Saya</x-responsive-nav-link>
+@if (auth()->user()->isAdmin())
+<x-responsive-nav-link :href="route('admin.orders')">Kelola Pesanan</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('admin.products.index')">Kelola Produk</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('admin.report')">Laporan</x-responsive-nav-link>
+@endif
         </div>
 
         <!-- Responsive Settings Options -->
