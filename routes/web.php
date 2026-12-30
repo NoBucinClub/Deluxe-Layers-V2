@@ -33,4 +33,19 @@ Route::middleware('auth')->group(function () {
     Route::delete('/cart/items/{item}', [CartController::class, 'destroy'])->name('cart.items.destroy');
 });
 
+Route::middleware('auth')->controller(\App\Http\Controllers\OrderController::class)->group(function () {
+    Route::get('/checkout', 'checkout')->name('checkout');
+    Route::post('/ongkir', 'quote')->name('ongkir');
+    Route::post('/checkout', 'store')->name('checkout.store');
+    Route::get('/orders', 'index')->name('orders.index');
+    Route::get('/orders/{order}', 'show')->name('orders.show');
+    Route::get('/orders/{order}/receipt', 'receipt')->name('orders.receipt');
+    Route::get('/orders/{order}/status', 'status')->name('orders.status');
+    Route::post('/orders/{order}/received', 'received')->name('orders.received');
+    Route::post('/orders/{order}/proof', 'upload')->name('orders.upload');
+    Route::get('/orders/{order}/proof', 'proof')->name('orders.proof');
+    Route::get('/admin/orders', 'adminIndex')->name('admin.orders');
+    Route::patch('/admin/orders/{order}', 'adminUpdate')->name('admin.orders.update');
+});
+
 require __DIR__.'/auth.php';

@@ -15,6 +15,8 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+<x-nav-link :href="route('orders.index')" :active="request()->routeIs('orders.*')">Pesanan Saya</x-nav-link>
+@if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.orders')">Kelola Pesanan</x-nav-link>@endif
                 </div>
             </div>
 

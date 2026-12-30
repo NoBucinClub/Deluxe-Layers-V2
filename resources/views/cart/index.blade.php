@@ -83,7 +83,7 @@
                         @unless ($summary['all_available'])
                             <p class="dl-note" style="color:#ffb4a9">Hapus menu yang tidak tersedia sebelum checkout.</p>
                         @endunless
-                        <button type="button" class="dl-btn dl-btn-block" disabled>Checkout (segera hadir)</button>
+                        @if ($summary['all_available'])<a href="{{ route('checkout') }}" class="dl-btn dl-btn-block">Checkout</a>@endif
                     </aside>
                 </div>
             @endif
