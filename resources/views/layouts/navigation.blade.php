@@ -19,6 +19,7 @@
 @if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.orders')">Kelola Pesanan</x-nav-link>@endif
 @if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('admin.products.*')">Kelola Produk</x-nav-link>@endif
 @if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.report')" :active="request()->routeIs('admin.report')">Laporan</x-nav-link>@endif
+@if (auth()->user()->isAdmin())<x-nav-link :href="route('admin.settings')" :active="request()->routeIs('admin.settings*')">Pengaturan</x-nav-link>@endif
                 </div>
             </div>
 
@@ -80,6 +81,7 @@
 <x-responsive-nav-link :href="route('admin.orders')">Kelola Pesanan</x-responsive-nav-link>
 <x-responsive-nav-link :href="route('admin.products.index')">Kelola Produk</x-responsive-nav-link>
 <x-responsive-nav-link :href="route('admin.report')">Laporan</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('admin.settings')">Pengaturan</x-responsive-nav-link>
 @endif
         </div>
 

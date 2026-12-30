@@ -64,6 +64,15 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
                 ->groupBy('product_name')->orderByDesc('qty')->limit(5)->get(),
         ]);
     })->name('report');
+    Route::controller(\App\Http\Controllers\AdminSettingController::class)->prefix('settings')->group(function () {
+        Route::get('/', 'index')->name('settings');
+        Route::post('/', 'store')->name('settings.store');
+        Route::put('/category/{category:id}', 'category')->name('settings.category');
+        Route::delete('/category/{category:id}', 'deleteCategory')->name('settings.category.delete');
+        Route::post('/group', 'group')->name('settings.group');
+        Route::post('/option', 'option')->name('settings.option');
+        Route::put('/option/{option}', 'option')->name('settings.option.update');
+    });
     Route::resource('products', \App\Http\Controllers\AdminProductController::class)->except('show')->parameters(['products' => 'product:id']);
 });
 
