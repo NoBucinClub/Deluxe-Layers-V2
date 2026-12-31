@@ -247,3 +247,25 @@ a.dl-card { display: block; }
 .dl-summary { padding: 1.4rem; }
 .dl-summary:hover { transform: none; }
 .dl-summary h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
+
+/* === Tampilan kalem: warna rata, tanpa glow === */
+:root { --dl-muted: #cdbf9f; }
+body, .dl-landing { background: #14100b !important; }
+nav, .dl-topbar { background: #0e0b07 !important; }
+.dl-card, .dl-welcome { background: #1d1710 !important; border: 1px solid #3a2f1e !important; border-radius: 6px !important; box-shadow: none !important; }
+.dl-card:hover { transform: none; border-color: #8a7233 !important; box-shadow: none !important; }
+.dl-welcome { border-left: 3px solid #c9a23a !important; }
+.dl-thumb, .dl-detail-thumb { background: #261e14; }
+.dl-btn { background: #c9a23a !important; color: #17110a !important; border-radius: 4px !important; box-shadow: none !important; }
+.dl-btn:hover { transform: none; filter: none; background: #dcb649 !important; }
+.dl-btn-ghost, .dl-badge, .dl-alert { border-radius: 4px !important; }
+.dl-badge { background: #3a2f1e !important; color: #e8cf85 !important; }
+.dl-section-title { font-size: 1.5rem; }
+.dl-section-title::after { display: none; }
+.dl-card input:not([type=checkbox]):not([type=file]), .dl-card select, .dl-card textarea {
+    background: #120e09; color: #f3ead6 !important; border: 1px solid #4a3d27; border-radius: 4px; padding: .5rem .7rem; margin-top: .25rem;
+}
+.dl-card input:focus, .dl-card select:focus, .dl-card textarea:focus { border-color: #c9a23a; outline: none; box-shadow: none; }
+.dl-card input[type=checkbox] { accent-color: #c9a23a; }
+
+.dl-inisial { font-family: 'Playfair Display', Georgia, serif; font-size: 3rem; color: #8a7233; }

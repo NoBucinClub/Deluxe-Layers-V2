@@ -10,6 +10,20 @@ class Order extends Model
 {
     // Order dibuat lewat service backend (bukan dari input form langsung),
     // jadi kolom uang dan status boleh diisi dari kode server.
+    public const LABELS = [
+        'pending' => 'Menunggu konfirmasi', 'confirmed' => 'Dikonfirmasi', 'preparing' => 'Sedang dimasak',
+        'ready' => 'Siap', 'on_delivery' => 'Sedang diantar', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan',
+    ];
+
+    public const METHODS = ['cash' => 'Tunai / COD', 'bank_transfer' => 'Transfer bank', 'qris' => 'QRIS'];
+
+    public const PAY = ['pending' => 'Belum lunas', 'paid' => 'Lunas', 'failed' => 'Gagal', 'refunded' => 'Dikembalikan', 'expired' => 'Kedaluwarsa'];
+
+    public function color(): string
+    {
+        return match ($this->status) { 'completed' => '#6ee7a0', 'cancelled' => '#ff9d94', 'pending' => '#ffd166', default => '#8ecbff' };
+    }
+
     protected $fillable = [
         'order_number', 'user_id', 'user_address_id', 'promotion_id',
         'order_type', 'status', 'recipient_name', 'recipient_phone',

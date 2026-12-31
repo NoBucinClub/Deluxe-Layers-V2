@@ -9,6 +9,10 @@
 <label class="block">Nama toko<input name="store_name" value="{{ $settings['store_name'] ?? '' }}" required class="block w-full text-black"></label>
 <label class="block">Rekening<input name="bank_account" value="{{ $settings['bank_account'] ?? '' }}" class="block w-full text-black"></label>
 <label class="block">Pajak (%)<input type="number" step="0.1" name="tax_percent" value="{{ $settings['tax_percent'] ?? 11 }}" class="block w-full text-black"></label>
+<label class="block">Alamat<input name="address" value="{{ $settings['address'] ?? '' }}" class="block w-full text-black"></label>
+<label class="block">Nomor WhatsApp (awali 0)<input name="contact_phone" value="{{ $settings['contact_phone'] ?? '' }}" class="block w-full text-black"></label>
+<label class="block">Jam buka<input type="time" name="opening_time" value="{{ $settings['opening_time'] ?? '10:00' }}" required class="block text-black"></label>
+<label class="block">Jam tutup<input type="time" name="closing_time" value="{{ $settings['closing_time'] ?? '22:00' }}" required class="block text-black"></label>
 <label class="block"><input type="checkbox" name="is_raining" value="1" @checked(($settings['is_raining'] ?? '0') === '1')> Sedang hujan (ongkir +Rp 3.000)</label>
 <button class="dl-btn">Simpan</button>
 </form>

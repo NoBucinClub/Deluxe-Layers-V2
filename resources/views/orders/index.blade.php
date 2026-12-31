@@ -5,7 +5,7 @@
 @if ($errors->any())<div class="dl-alert dl-alert-error">{{ $errors->first() }}</div>@endif
 @forelse ($orders as $order)
 <a href="{{ route('orders.show', $order) }}" class="dl-card block" style="padding:1rem">
-<strong>{{ $order->order_number }}</strong> · {{ $order->status }} · Rp {{ number_format($order->total_amount,0,',','.') }}
+<strong>{{ $order->order_number }}</strong> · <span style="color:{{ $order->color() }};font-weight:700">{{ \App\Models\Order::LABELS[$order->status] }}</span> · Rp {{ number_format($order->total_amount,0,',','.') }}
 <br><small>{{ $order->recipient_name }}, {{ $order->created_at->format('d/m/Y H:i') }}</small></a>
 @empty
 <p>Belum ada pesanan.</p>

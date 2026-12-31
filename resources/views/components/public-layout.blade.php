@@ -37,6 +37,9 @@
         {{ $slot }}
     </main>
 
-    <footer class="dl-footer">&copy; {{ date('Y') }} {{ config('app.name') }}. All rights reserved.</footer>
+    <footer class="dl-footer">@php $s = \App\Models\StoreSetting::pluck('value', 'key'); $hp = $s['contact_phone'] ?? ''; @endphp
+        {{ $s['store_name'] ?? config('app.name') }} · {{ $s['address'] ?? '' }}<br>
+        Buka {{ $s['opening_time'] ?? '10:00' }}–{{ $s['closing_time'] ?? '22:00' }} WIB
+        @if ($hp && $hp !== '081200000000') · <a href="https://wa.me/62{{ ltrim(preg_replace('/\D/', '', $hp), '0') }}">WhatsApp {{ $hp }}</a> @endif</footer>
 </body>
 </html>

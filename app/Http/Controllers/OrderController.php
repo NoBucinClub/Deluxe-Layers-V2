@@ -49,6 +49,12 @@ class OrderController extends Controller
             'lat' => ['required_if:order_type,delivery', 'nullable', 'numeric', 'between:-90,90'],
             'lng' => ['required_if:order_type,delivery', 'nullable', 'numeric', 'between:-180,180'],
         ]);
+        $open = StoreSetting::get('opening_time', '00:00');
+        $close = StoreSetting::get('closing_time', '23:59');
+        $time = now('Asia/Jakarta')->format('H:i');
+        if ($time < $open || $time >= $close) {
+            throw ValidationException::withMessages(['cart' => "Toko tutup. Buka pukul {$open}–{$close} WIB."]);
+        }
         $user = $request->user();
         // Ongkir dihitung ulang di server, bukan dari browser.
         $quote = $data['order_type'] === 'delivery'
@@ -175,6 +181,16 @@ class OrderController extends Controller
         $order->update(['status' => 'completed', 'completed_at' => now()]);
 
         return back()->with('status', 'Terima kasih, pesanan selesai.');
+    }
+
+    public function cancel(Request $request, Order $order)
+    {
+        abort_unless($order->user_id == $request->user()->id, 403);
+        $sent = $order->payments()->where(fn ($q) => $q->whereNotNull('proof_image')->orWhere('status', 'paid'))->exists();
+        abort_if($order->status !== 'pending' || $sent, 422, 'Pesanan sudah tidak bisa dibatalkan.');
+        $order->update(['status' => 'cancelled', 'cancelled_at' => now()]);
+
+        return back()->with('status', 'Pesanan dibatalkan.');
     }
 
     public function upload(Request $request, Order $order)

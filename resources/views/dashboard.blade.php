@@ -12,12 +12,20 @@
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg dl-welcome">
                 <h3 class="dl-gold-text">Selamat datang, {{ Auth::user()->name }}!</h3>
-                <p class="text-gray-600" style="margin-bottom:.8rem">Kamu berhasil masuk ke {{ config('app.name') }}.</p>
+                <p class="text-gray-600" style="margin-bottom:.8rem">{{ Auth::user()->isAdmin() ? 'Ringkasan toko hari ini.' : 'Mau makan apa hari ini?' }}</p>
                 <span class="dl-badge">{{ Auth::user()->isAdmin() ? 'Admin' : 'Pelanggan' }}</span>
-                <div style="margin-top:1rem">
+                @if (Auth::user()->isAdmin())
+<div style="margin-top:1rem">
+<p>Pesanan baru: <strong>{{ \App\Models\Order::where('status', 'pending')->count() }}</strong> · Sedang diproses: <strong>{{ \App\Models\Order::whereIn('status', ['confirmed','preparing','ready','on_delivery'])->count() }}</strong></p>
+<a href="{{ route('admin.orders') }}" class="dl-btn">Kelola Pesanan</a>
+<a href="{{ route('admin.report') }}" class="dl-btn-ghost">Laporan</a>
+</div>
+@else
+<div style="margin-top:1rem">
                     <a href="{{ route('home') }}#menu" class="dl-btn">Pesan Sekarang</a>
                     <a href="{{ route('cart.index') }}" class="dl-btn-ghost" style="margin-left:.5rem">Lihat Keranjang</a>
                 </div>
+@endif
             </div>
 
             <div class="px-4 sm:px-0">
@@ -28,7 +36,7 @@
                     <div class="dl-grid">
                         @foreach ($featured as $product)
                             <a href="{{ route('menu.show', $product->slug) }}" class="dl-card">
-                                <div class="dl-thumb">@if ($product->image)<img src="{{ asset($product->image) }}" alt="" style="width:100%;height:100%;object-fit:cover">@else{{ $icons[$product->category->slug ?? ''] ?? '🍽️' }}@endif</div>
+                                <div class="dl-thumb">@if ($product->image)<img src="{{ asset($product->image) }}" alt="" style="width:100%;height:100%;object-fit:cover">@else<span class="dl-inisial">{{ mb_substr($product->name, 0, 1) }}</span>@endif</div>
                                 <div class="dl-card-body">
                                     <h3>{{ $product->name }}</h3>
                                     <p>{{ \Illuminate\Support\Str::limit($product->description, 70) }}</p>

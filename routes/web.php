@@ -42,6 +42,7 @@ Route::middleware('auth')->controller(\App\Http\Controllers\OrderController::cla
     Route::get('/orders/{order}/receipt', 'receipt')->name('orders.receipt');
     Route::get('/orders/{order}/status', 'status')->name('orders.status');
     Route::post('/orders/{order}/received', 'received')->name('orders.received');
+    Route::post('/orders/{order}/cancel', 'cancel')->name('orders.cancel');
     Route::post('/orders/{order}/proof', 'upload')->name('orders.upload');
     Route::get('/orders/{order}/proof', 'proof')->name('orders.proof');
     Route::get('/admin/orders', 'adminIndex')->name('admin.orders');

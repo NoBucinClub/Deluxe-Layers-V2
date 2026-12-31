@@ -28,10 +28,13 @@ if ($pay?->method === 'cash') $steps['Pembayaran tunai lunas'] = $paid;
 @if ($order->user_id == auth()->id() && $order->status === ($delivery ? 'on_delivery' : 'ready'))
 <form method="POST" action="{{ route('orders.received', $order) }}">@csrf<button class="dl-btn">{{ $delivery ? 'Pesanan sudah diterima' : 'Pesanan sudah diambil' }}</button></form>
 @endif
+@if ($order->user_id == auth()->id() && $order->status === 'pending' && ! $paid && ! $pay?->proof_image)
+<form method="POST" action="{{ route('orders.cancel', $order) }}" onsubmit="return confirm('Batalkan pesanan ini?')">@csrf<button class="dl-link-danger">Batalkan pesanan</button></form>
+@endif
 <a class="dl-btn" href="{{ route('orders.receipt', $order) }}" target="_blank">Lihat Struk</a>
 </div>
 <div class="dl-card" style="padding:1.5rem">
-<p>Status: <strong>{{ $order->status }}</strong> · Bayar: {{ $pay?->method }} ({{ $pay?->status }})</p>
+<p>Status: <span style="color:{{ $order->color() }};font-weight:700">{{ \App\Models\Order::LABELS[$order->status] }}</span> · Bayar: {{ \App\Models\Order::METHODS[$pay?->method] ?? '-' }} ({{ \App\Models\Order::PAY[$pay?->status] ?? '-' }})</p>
 <p>{{ $order->recipient_name }} · {{ $order->recipient_phone }}<br>{{ $order->delivery_address ?? 'Ambil sendiri' }}<br>{{ $order->notes }}</p>
 <hr class="my-3">
 @foreach ($order->items as $item)
@@ -58,7 +61,7 @@ if ($pay?->method === 'cash') $steps['Pembayaran tunai lunas'] = $paid;
 @endif
 @if (auth()->user()->isAdmin())
 <form method="POST" action="{{ route('admin.orders.update', $order) }}" class="dl-card" style="padding:1.5rem">@csrf @method('PATCH')
-<select name="status" class="text-black">@foreach (['pending','confirmed','preparing','ready','on_delivery','completed','cancelled'] as $s)<option @selected($order->status===$s)>{{ $s }}</option>@endforeach</select>
+<select name="status" class="text-black">@foreach (['pending','confirmed','preparing','ready','on_delivery','completed','cancelled'] as $s)<option value="{{ $s }}" @selected($order->status===$s)>{{ \App\Models\Order::LABELS[$s] }}</option>@endforeach</select>
 <label><input type="checkbox" name="paid" value="1"> Tandai lunas</label>
 <button class="dl-btn">Simpan</button></form>
 @endif

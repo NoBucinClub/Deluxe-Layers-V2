@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class AdminSettingController extends Controller
 {
-    private const KEYS = ['store_name', 'bank_account', 'tax_percent', 'is_raining'];
+    private const KEYS = ['store_name', 'bank_account', 'tax_percent', 'is_raining', 'opening_time', 'closing_time', 'address', 'contact_phone'];
 
     private function guard(): void
     {
@@ -35,6 +35,10 @@ class AdminSettingController extends Controller
             'store_name' => ['required', 'string', 'max:100'],
             'bank_account' => ['nullable', 'string', 'max:200'],
             'tax_percent' => ['required', 'numeric', 'between:0,100'],
+            'address' => ['nullable', 'string', 'max:200'],
+            'contact_phone' => ['nullable', 'regex:/^0[0-9]{8,13}$/'],
+            'opening_time' => ['required', 'date_format:H:i'],
+            'closing_time' => ['required', 'date_format:H:i', 'after:opening_time'],
         ]);
         $data['is_raining'] = $request->boolean('is_raining') ? '1' : '0';
         foreach (self::KEYS as $key) {
